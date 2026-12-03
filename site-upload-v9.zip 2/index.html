@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Base Friday Drill Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #0A0A0A;
+      color: #F5F5F5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #FF3B1F;
+      outline-offset: 3px;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 48px 80px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+    }
+    .hero-copy { flex: 1; min-width: 0; }
+    .brand-label {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FF3B1F;
+    }
+    h1 {
+      margin-top: 14px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 80px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 0.96;
+    }
+    .lede {
+      margin-top: 18px;
+      font-size: 18px;
+      line-height: 1.45;
+      color: #A3A3A3;
+      max-width: 34em;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 2px;
+      border: 1px solid #3A3A3A;
+      color: #F5F5F5;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .pill:hover {
+      border-color: #FF3B1F;
+      color: #fff;
+    }
+
+    /* Photo slot: hidden/collapsed when src is empty so the hero looks finished without an image.
+       To add a photo, put the image path in src below. */
+    .hero-media {
+      flex: 0 0 36%;
+      max-width: 400px;
+    }
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      object-fit: cover;
+      aspect-ratio: 4 / 5;
+      background: #1A1A1A;
+    }
+    .hero-media:not(:has(img[src]:not([src=""]))) {
+      display: none;
+    }
+
+    section { scroll-margin-top: 32px; }
+    .library {
+      margin-top: 72px;
+      padding-top: 56px;
+      border-top: 1px solid #2A2A2A;
+    }
+    .library section + section {
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid #2A2A2A;
+    }
+    .library h2 {
+      margin: 0 0 22px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FF3B1F;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .card {
+      text-decoration: none;
+      color: inherit;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 3px;
+      background: #1A1A1A;
+      display: block;
+    }
+    .card h3 {
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: #FAFAFA;
+    }
+    .try-this {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #B5B5B5;
+    }
+    .try-this strong {
+      color: #FF3B1F;
+      font-weight: 650;
+    }
+
+    .work {
+      margin-top: 88px;
+      padding-top: 48px;
+      border-top: 1px solid #2A2A2A;
+    }
+    .work h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 52px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .work p {
+      margin-top: 12px;
+      font-size: 18px;
+      line-height: 1.45;
+      color: #A3A3A3;
+      max-width: 28em;
+    }
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 22px;
+      margin-top: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 2px;
+      background: #FF3B1F;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .text-link {
+      color: #F5F5F5;
+      font-size: 15px;
+      font-weight: 550;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: #6B6B6B;
+    }
+    .text-link:hover { text-decoration-color: #F5F5F5; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      align-items: center;
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid #2A2A2A;
+      font-size: 14px;
+      color: #8A8A8A;
+    }
+    footer a {
+      color: #C4C4C4;
+      text-decoration: none;
+    }
+    footer a:hover { color: #fff; }
+
+    /* Keep the headline as two intentional lines so Bebas doesn't leave a short widow. */
+    br.show-mobile { display: inline; }
+
+    @media (max-width: 900px) {
+      .wrap { padding: 36px 24px 64px; }
+      h1 { font-size: 60px; }
+      .hero { gap: 32px; }
+      .hero-media { flex-basis: 42%; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .work h2 { font-size: 44px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 28px 20px 56px; }
+      h1 { font-size: 52px; }
+      .brand-label { font-size: 20px; }
+      .lede, .work p { font-size: 16px; }
+      .hero { flex-direction: column; align-items: stretch; gap: 28px; }
+      .hero-media { flex-basis: auto; max-width: none; }
+      .grid { grid-template-columns: 1fr; gap: 28px; }
+      .library { margin-top: 56px; padding-top: 40px; }
+      .library section + section { padding-top: 40px; }
+      .work { margin-top: 64px; padding-top: 36px; }
+      .work h2 { font-size: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  
+    /* ---------- v7 additions: About / Work with me / Substack signup ---------- */
+    .block {
+      margin-top: 88px;
+      padding-top: 56px;
+      border-top: 1px solid #2A2A2A;
+    }
+    .eyebrow {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FF3B1F;
+    }
+    .block h2 {
+      margin-top: 10px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 56px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .block p { color: #A3A3A3; font-size: 18px; line-height: 1.5; }
+    .about { display: flex; gap: 56px; align-items: center; }
+    .about-media { flex: 0 0 32%; max-width: 360px; }
+    .about-media img {
+      width: 100%; display: block; border-radius: 4px; background: #1A1A1A;
+      aspect-ratio: 1 / 1; object-fit: cover; object-position: center;
+    }
+    .about-copy { flex: 1; min-width: 0; max-width: 38em; }
+    .about-copy p { margin-top: 18px; }
+    .about-copy p:first-of-type { margin-top: 24px; color: #D4D4D4; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+    .fact {
+      padding: 8px 14px; border-radius: 2px; border: 1px solid #3A3A3A;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F5F5F5;
+    }
+
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 28px; align-items: start; }
+    .work-grid .who p { margin-top: 0; }
+    .work-grid .who p + p { margin-top: 16px; }
+    .steps { list-style: none; border-top: 1px solid #2A2A2A; }
+    .steps li {
+      display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid #2A2A2A;
+      font-size: 17px; line-height: 1.45; color: #D4D4D4;
+    }
+    .steps .n {
+      font-family: "Bebas Neue", sans-serif; font-size: 30px; line-height: 1; color: #FF3B1F;
+      letter-spacing: 0.04em; flex: 0 0 34px;
+    }
+    .work-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: 40px; }
+    .btn.btn-lg { padding: 18px 34px; font-size: 15px; letter-spacing: 0.12em; }
+    .work-cta .note { font-size: 15px; color: #8A8A8A; }
+    .work-layout {
+      display: flex; gap: 56px; align-items: start; margin-top: 28px;
+    }
+    .work-photo { flex: 0 0 38%; max-width: 420px; margin-top: 0; }
+    .work-photo img {
+      width: 100%; display: block; border-radius: 4px; background: #1A1A1A;
+      aspect-ratio: 3 / 4; object-fit: cover; object-position: center;
+    }
+    .work-main { flex: 1; min-width: 0; }
+    .work-layout .work-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 0; }
+    .work-layout .work-cta { margin-top: 32px; }
+
+    .signup {
+      margin-top: 88px; padding: 44px 48px; border: 1px solid #2A2A2A; border-radius: 4px; background: #111;
+      display: flex; gap: 48px; align-items: center; justify-content: space-between;
+    }
+    .signup-copy { flex: 1 1 360px; min-width: 0; }
+    .signup h2 { margin-top: 8px; font-family: "Bebas Neue", sans-serif; font-size: 48px; font-weight: 400; letter-spacing: 0.02em; line-height: 1; }
+    .signup p { margin-top: 12px; font-size: 16px; line-height: 1.5; color: #A3A3A3; max-width: 30em; }
+    .signup form { flex: 1 1 380px; max-width: 460px; }
+    .signup-row { display: flex; gap: 10px; }
+    .signup input[type=email] {
+      flex: 1; min-width: 0; padding: 14px 16px; border-radius: 2px; border: 1px solid #3A3A3A;
+      background: #0A0A0A; color: #F5F5F5; font: inherit; font-size: 16px;
+    }
+    .signup input[type=email]::placeholder { color: #6F6F6F; }
+    .signup input[type=email]:focus { outline: 2px solid #FF3B1F; outline-offset: 2px; border-color: #FF3B1F; }
+    .signup button {
+      padding: 0 22px; border: 0; border-radius: 2px; background: #FF3B1F; color: #fff; cursor: pointer;
+      font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .signup button:hover { filter: brightness(1.08); }
+    .fine { margin-top: 10px; font-size: 13px; color: #7A7A7A; }
+
+    @media (max-width: 900px) {
+      .block h2 { font-size: 46px; }
+      .about { gap: 32px; }
+      .about-media { flex-basis: 36%; }
+      .work-grid { grid-template-columns: 1fr; gap: 32px; }
+      .signup { padding: 36px 32px; }
+    }
+    @media (max-width: 640px) {
+      .block { margin-top: 64px; padding-top: 40px; }
+      .block h2 { font-size: 42px; }
+      .block p { font-size: 16px; }
+      .eyebrow { font-size: 20px; }
+      .about { flex-direction: column; align-items: stretch; gap: 28px; }
+      .about-media { flex-basis: auto; max-width: none; }
+      .about-media img { aspect-ratio: 1 / 1; object-position: center; }
+      .work-layout { flex-direction: column; gap: 28px; margin-top: 24px; }
+      .work-photo { flex-basis: auto; max-width: none; width: 100%; }
+      .work-photo img { max-height: 520px; object-position: center 30%; }
+      .steps li { font-size: 16px; }
+      .btn.btn-lg { width: 100%; justify-content: center; }
+      .signup { flex-direction: column; align-items: stretch; gap: 24px; padding: 28px 20px; margin-top: 64px; }
+      .signup h2 { font-size: 40px; }
+      .signup-copy, .signup form { flex: none; }
+      .signup form { max-width: none; }
+      .signup-row { flex-direction: column; }
+      .signup button { padding: 15px 22px; }
+    }
+
+    /* ---------- v8 additions: sticky nav + tabs ---------- */
+    html { scroll-padding-top: 76px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10,10,10,0.94);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #2A2A2A;
+    }
+    .topbar-in {
+      max-width: 1180px; margin: 0 auto; padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px;
+    }
+    .wordmark {
+      font-family: "Bebas Neue", sans-serif; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #F5F5F5; text-decoration: none; white-space: nowrap;
+    }
+    .wordmark span { color: #FF3B1F; }
+    .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      position: relative; display: inline-flex; align-items: center; height: 64px; padding: 0 16px;
+      color: #A3A3A3; text-decoration: none; white-space: nowrap;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .tab:hover { color: #fff; }
+    .tab[aria-current="page"] { color: #fff; }
+    .tab[aria-current="page"]::after {
+      content: ""; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 2px; background: #FF3B1F;
+    }
+    .tab.tab-cta { color: #FF3B1F; }
+
+    .js .page { display: none; }
+    .js .page.is-active { display: block; }
+    .page > .wrap-in { max-width: 1180px; margin: 0 auto; padding: 56px 48px 24px; }
+    .page .block:first-child, .page .signup:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .page-head h1 {
+      margin-top: 10px; font-family: "Bebas Neue", sans-serif; font-size: 64px; font-weight: 400; letter-spacing: 0.02em; line-height: 1;
+    }
+    .page-head .lede { margin-top: 14px; }
+
+    /* drill filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .filter {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 2px;
+      border: 1px solid #3A3A3A; background: transparent; color: #F5F5F5; cursor: pointer; text-decoration: none;
+      font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .filter:hover { border-color: #FF3B1F; }
+    .filter[aria-pressed="true"] { border-color: #FF3B1F; background: #FF3B1F; color: #fff; }
+    .filter .ct { opacity: 0.65; font-weight: 500; }
+    .page-drills .library { margin-top: 40px; padding-top: 40px; }
+    .library section[hidden] { display: none; }
+    .library section.first-visible { margin-top: 0; padding-top: 0; border-top: 0; }
+
+    /* home: featured */
+    .home-hero { padding-bottom: 8px; }
+    .featured { margin-top: 72px; padding-top: 56px; border-top: 1px solid #2A2A2A; }
+    .feature-card { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; margin-top: 24px; }
+    .feature-card a.thumb { display: block; }
+    .feature-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; background: #1A1A1A; display: block; }
+    .feature-card h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 44px; line-height: 1.02; letter-spacing: 0.02em; }
+    .feature-card h3 a { color: #FAFAFA; text-decoration: none; }
+    .feature-card .try-this { font-size: 17px; margin-top: 16px; }
+    .feature-card .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+    .page .signup { margin-top: 72px; }
+    .page-foot { max-width: 1180px; margin: 0 auto; padding: 0 48px 80px; }
+    .page-foot footer { margin-top: 48px; }
+
+    @media (max-width: 900px) {
+      .topbar-in { padding: 0 24px; }
+      .page > .wrap-in { padding: 36px 24px 16px; }
+      .page-foot { padding: 0 24px 64px; }
+      .page-head h1 { font-size: 52px; }
+      .feature-card { grid-template-columns: 1fr; gap: 24px; }
+      .feature-card h3 { font-size: 38px; }
+    }
+    @media (max-width: 640px) {
+      .topbar-in { padding: 0 0 0 16px; gap: 8px; height: 56px; }
+      .wordmark { font-size: 20px; letter-spacing: 0.1em; }
+      .wordmark .long { display: none; }
+      .tabs { flex: 1; justify-content: flex-end; padding-right: 8px; }
+      .tab { height: 56px; padding: 0 10px; font-size: 11px; letter-spacing: 0.1em; }
+      .tab[aria-current="page"]::after { left: 10px; right: 10px; }
+      html { scroll-padding-top: 64px; }
+      .page > .wrap-in { padding: 28px 20px 8px; }
+      .page-foot { padding: 0 20px 56px; }
+      .page-head h1 { font-size: 46px; }
+      .featured { margin-top: 56px; padding-top: 40px; }
+      .feature-card h3 { font-size: 34px; }
+      .page-drills .library { margin-top: 32px; padding-top: 32px; }
+    }
+
+    /* ---------- v9: Writing, latest videos, category banners ---------- */
+    .cat-banner { margin: 0 0 28px; }
+    .cat-banner img {
+      width: 100%; display: block; border-radius: 4px; background: #1A1A1A;
+      aspect-ratio: 16 / 10; object-fit: cover; object-position: center;
+    }
+    .cat-split {
+      display: flex; gap: 48px; align-items: center; margin-bottom: 28px;
+    }
+    .cat-split img {
+      flex: 0 0 36%; max-width: 380px; width: 36%;
+      display: block; border-radius: 4px; background: #1A1A1A;
+      aspect-ratio: 1 / 1; object-fit: cover; object-position: center 42%;
+    }
+    .library .cat-split h2 {
+      margin: 0;
+      font-size: 56px;
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+    }
+
+    .latest { margin-top: 72px; padding-top: 56px; border-top: 1px solid #2A2A2A; }
+    .latest-head {
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      justify-content: space-between; gap: 12px 24px;
+    }
+    .video-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 22px;
+    }
+    .video-card { text-decoration: none; color: inherit; }
+    .video-card img {
+      width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center;
+      border-radius: 3px; background: #1A1A1A; display: block;
+    }
+    .video-card h3 {
+      margin-top: 10px; font-size: 15px; font-weight: 600;
+      letter-spacing: -0.015em; line-height: 1.35; color: #FAFAFA;
+    }
+    .video-card .when {
+      margin-top: 4px; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #8A8A8A;
+    }
+
+    .writing-banner { margin-top: 36px; margin-bottom: 8px; }
+    .article-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 40px 32px; margin-top: 36px;
+    }
+    .article-card { text-decoration: none; color: inherit; display: block; }
+    .article-card img {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top;
+      border-radius: 4px; background: #1A1A1A; display: block;
+    }
+    .article-card .when {
+      margin-top: 14px; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #FF3B1F;
+    }
+    .article-card h3 {
+      margin-top: 6px; font-size: 22px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.25; color: #FAFAFA;
+    }
+    .article-card p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #A3A3A3; }
+    .writing-more { margin-top: 48px; }
+
+    @media (max-width: 900px) {
+      .video-row { grid-template-columns: repeat(2, 1fr); }
+      .article-grid { grid-template-columns: 1fr; gap: 32px; }
+      .cat-split { gap: 24px; }
+      .library .cat-split h2 { font-size: 42px; }
+      .article-card h3 { font-size: 20px; }
+    }
+    @media (max-width: 640px) {
+      .latest { margin-top: 56px; padding-top: 40px; }
+      .cat-split { flex-direction: column; align-items: stretch; gap: 18px; }
+      .cat-split img { flex: none; width: 100%; max-width: none; }
+      .library .cat-split h2 { font-size: 36px; }
+      .tabs { justify-content: flex-start; }
+      .tab { padding: 0 9px; letter-spacing: 0.08em; }
+      .hide-sm { display: none; }
+      .writing-banner { margin-top: 24px; }
+    }
+
+  </style>
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="wordmark" href="#home" aria-label="First Base Friday home">FBF<span class="long">&nbsp;Drill Library</span></a>
+      <nav class="tabs" aria-label="Main">
+        <a class="tab" href="#home" data-tab="home">Home</a>
+        <a class="tab" href="#drills" data-tab="drills">Drills</a>
+        <a class="tab" href="#writing" data-tab="writing">Writing</a>
+        <a class="tab" href="#about" data-tab="about">About</a>
+        <a class="tab tab-cta" href="#work" data-tab="work">Work<span class="hide-sm">&nbsp;with me</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <div class="page" id="page-home">
+      <div class="wrap-in">
+        <header class="hero home-hero">
+      <div class="hero-copy">
+        <p class="brand-label">First Base Friday Drill Library</p>
+        <h1>Person first,<br class="show-mobile"> player second.</h1>
+        <p class="lede">Drills, approach, and mindset from 12+ years of pro baseball.</p>
+        <nav class="pills" aria-label="Browse drills">
+          <a class="pill" href="#drills/first-base">First Base</a>
+          <a class="pill" href="#drills/hitting">Hitting</a>
+          <a class="pill" href="#drills/mindset">Mindset</a>
+        </nav>
+      </div>
+      <div class="hero-media">
+        <!-- PHOTO: replace src -->
+        <img src="hero.jpg" alt="Correlle Prime">
+      </div>
+    </header>
+        <section class="featured">
+        <p class="eyebrow">Start here</p>
+        <div class="feature-card">
+          <a class="thumb" href="https://www.youtube.com/watch?v=yyljO20t3rA" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/yyljO20t3rA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/yyljO20t3rA/hqdefault.jpg'" alt=""></a>
+          <div>
+            <h3><a href="https://www.youtube.com/watch?v=yyljO20t3rA" target="_blank" rel="noopener noreferrer">You are a Human First, Player Second: How I Rewired My Mindset</a></h3>
+            <p class="try-this"><strong>Try This:</strong> Remember to take care of the human first, because the human shows up to the field.</p>
+            <div class="links">
+              <a class="btn" href="https://www.youtube.com/watch?v=yyljO20t3rA" target="_blank" rel="noopener noreferrer">Watch</a>
+              <a class="text-link" href="#drills">Browse all 42 drills</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+        <section class="latest" id="latest-videos" aria-label="Latest videos">
+          <div class="latest-head">
+            <p class="eyebrow">Latest videos</p>
+            <a class="text-link" href="https://www.youtube.com/@CPrime.11" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+          <div class="video-row" data-feed="videos">
+          <a class="video-card" href="https://www.youtube.com/watch?v=ssUDb4kYxzE" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/ssUDb4kYxzE/hqdefault.jpg" alt=""><h3>Are You Fielding The Right Way? (Backyard Drills)</h3><p class="when">Nov 30, 2026</p></a>
+          <a class="video-card" href="https://www.youtube.com/shorts/sFMiYhyZM7A" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/sFMiYhyZM7A/hqdefault.jpg" alt=""><h3>Stop Guessing on Short Hops!</h3><p class="when">Nov 27, 2026</p></a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=nEuCW8S2zF4" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/nEuCW8S2zF4/hqdefault.jpg" alt=""><h3>How to Pick Short Hops at First Base (Stop Guessing!) | First Base Friday</h3><p class="when">Nov 27, 2026</p></a>
+          <a class="video-card" href="https://www.youtube.com/shorts/LnQcFiIaMvE" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/LnQcFiIaMvE/hqdefault.jpg" alt=""><h3>3 Steps to Better First Base Footwork | First Base Friday</h3><p class="when">Nov 20, 2026</p></a>
+          </div>
+        </section>
+
+        <section class="signup">
+          <div class="signup-copy">
+        <p class="eyebrow">Substack</p>
+        <h2>Get the next article.</h2>
+        <p>A new article every one to two weeks, each one from something I lived through on the field, written so you can use it well beyond baseball.</p>
+      </div>
+      <form action="https://correlleprime.substack.com/api/v1/free?nojs=true" method="post" target="_blank" aria-label="Subscribe on Substack">
+        <input type="hidden" name="source" value="embed">
+        <div class="signup-row">
+          <input type="email" name="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="fine">Free. You&rsquo;ll confirm on Substack, and you can unsubscribe any time.</p>
+      </form>
+        </section>
+      </div>
+    </div>
+
+    <div class="page page-drills" id="page-drills">
+      <div class="wrap-in">
+        <div class="page-head">
+          <p class="eyebrow">Drill library</p>
+          <h1>42 videos. Pick a lane.</h1>
+          <p class="lede">Each one comes with a Try This note, so you know what to take to the field.</p>
+          <div class="filters" role="group" aria-label="Filter drills">
+        <a class="filter" href="#drills" data-filter="all" aria-pressed="true">All <span class="ct">42</span></a>
+        <a class="filter" href="#drills/first-base" data-filter="first-base" aria-pressed="false">First Base <span class="ct">10</span></a>
+        <a class="filter" href="#drills/hitting" data-filter="hitting" aria-pressed="false">Hitting <span class="ct">14</span></a>
+        <a class="filter" href="#drills/mindset" data-filter="mindset" aria-pressed="false">Mindset <span class="ct">18</span></a>
+      </div>
+        </div>
+        <div class="library">
+      <section id="cat-first-base" data-cat="first-base">
+        <h2>First Base</h2>
+        <figure class="cat-banner">
+          <img src="firstbase.jpg" alt="Correlle Prime in the dugout, working on his first-base mitt">
+        </figure>
+        <div class="grid">
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=nEuCW8S2zF4" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/nEuCW8S2zF4/hqdefault.jpg" alt="">
+            <h3>The #1 Mistake First Basemen Make on Short Hops</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Next time you get a short hop in a game, don't panic. Be decisive, and field the hop aggressively through the ball.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=sFMiYhyZM7A" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/sFMiYhyZM7A/hqdefault.jpg" alt="">
+            <h3>Stop Guessing on Short Hops!</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Next time you get a short hop in a game, don't panic. Be decisive, and field the hop aggressively through the ball.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=96oVDm_IWF4" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/96oVDm_IWF4/hqdefault.jpg" alt="">
+            <h3>3 Steps to Better First Base Footwork (full)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Always get to the bag quick, and don't stretch too early.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=LnQcFiIaMvE" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/LnQcFiIaMvE/hqdefault.jpg" alt="">
+            <h3>3 Steps to Better First Base Footwork (Short)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Always get to the bag quick, and don't stretch too early.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=iPyZY1VxLOw" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/iPyZY1VxLOw/hqdefault.jpg" alt="">
+            <h3>The #1 First Base Footwork Mistake (And How to Fix It)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Always make sure you get to the bag on time.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=bG_Y3QvkWJs" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/bG_Y3QvkWJs/hqdefault.jpg" alt="">
+            <h3>Pro First Base Footwork: Drills You Need To Know</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> These drills will maximize your reach and catch radius, and help with your awareness around the bag.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=KBXH4UbiKfw" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/KBXH4UbiKfw/hqdefault.jpg" alt="">
+            <h3>How Elite Infielders Catch Everything (The Glove Pocket Secret)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Treat the pocket of your glove like the barrel of the bat, so you can find the sweet spot and secure the catch.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=F8mzELABKrk" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/F8mzELABKrk/hqdefault.jpg" alt="">
+            <h3>Do Not Stretch Too Early at First Base (Here's Why)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Always make sure you get to the bag on time.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=BwIBqFzDGeM" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/BwIBqFzDGeM/hqdefault.jpg" alt="">
+            <h3>Do Not Get Caught Sleeping At First Base</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Bust your butt and get to the first base bag as quickly as possible.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=h-jBk7j6U1Y" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/h-jBk7j6U1Y/hqdefault.jpg" alt="">
+            <h3>Essential First Baseman Tips (How to be Elite)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> These drills will maximize your reach and catch radius, and help with your awareness around the bag.</p>
+        </article>
+        </div>
+      </section>
+
+      <section id="cat-hitting" data-cat="hitting">
+        <h2>Hitting Approach &amp; Timing</h2>
+        <figure class="cat-banner">
+          <img src="hitting.jpg" alt="Correlle Prime in the batter's box, Clowns 11, bat back">
+        </figure>
+        <div class="grid">
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=YKAU_2IJjNw" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/YKAU_2IJjNw/hqdefault.jpg" alt="">
+            <h3>How to Stop Getting Beat by High Velo</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Get ready like the pitcher is throwing three to four miles an hour faster than he actually is.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=NkiUzyR_q9g" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/NkiUzyR_q9g/hqdefault.jpg" alt="">
+            <h3>What Being "On Time" Actually Feels Like in the Box</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Next time you're in the box, see how early and controlled you can be while the pitcher is delivering the ball.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=zhO8xWvKN2E" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/zhO8xWvKN2E/hqdefault.jpg" alt="">
+            <h3>Struggling with Timing? Ask for Help</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Ask your peers and teammates what they're doing to consistently be on time.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=-_Ph9Li-gs4" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/-_Ph9Li-gs4/hqdefault.jpg" alt="">
+            <h3>Why "Seeing the Ball Deep" Kills Your Power</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> In the batter's box, you still want to feel like you're in control. Don't panic, and don't try to see the ball for too long.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=9NCZWLhZylc" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/9NCZWLhZylc/hqdefault.jpg" alt="">
+            <h3>Stop Overthinking Your Timing</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Stay athletic in the box and dance with the pitcher.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=-pkmMzMqQwM" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/-pkmMzMqQwM/hqdefault.jpg" alt="">
+            <h3>The MLB Hitting Advice That Changed My Career</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Get ready like the pitcher is throwing three to four miles an hour faster than he actually is.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=tgosW3pC0m4" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/tgosW3pC0m4/hqdefault.jpg" alt="">
+            <h3>How To Be On Time For Every Pitch</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Lock in on the opposing pitcher while you're in the on-deck circle, so you're as prepared as possible when you step in the box.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=mI6CxMXw-PY" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/mI6CxMXw-PY/hqdefault.jpg" alt="">
+            <h3>Stop Guessing: How to Fix Your Timing Now</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> There are no limitations on what you can do to try to be on time consistently.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=jt9to1S2QFU" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/jt9to1S2QFU/hqdefault.jpg" alt="">
+            <h3>How to Improve Your Hitting Approach (Be Intentional)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Be intentional about your process, and why you're formulating the approach in the first place.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=kfIGUUqKww4" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/kfIGUUqKww4/hqdefault.jpg" alt="">
+            <h3>Always Have a Go-To Hitting Approach</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Always have a default hitting approach that caters to your strengths as a hitter. When in doubt, you can always fall back on it.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=OxEv6QljR44" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/OxEv6QljR44/hqdefault.jpg" alt="">
+            <h3>Stay on the Ball! (Baseball Hitting Tip)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Formulate a plan at the plate that keeps you behind the baseball and hitting backspin line drives.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=5ox8pgIIbJY" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/5ox8pgIIbJY/hqdefault.jpg" alt="">
+            <h3>Commitment The Key To On-Field Success</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Every time you step on the field, be fully committed to the plan you created, and be confident in it.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=IkTESX1KZFs" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/IkTESX1KZFs/hqdefault.jpg" alt="">
+            <h3>Play to Your Strengths Not Your Ego (Hitting Approach Tips)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> There will always be a voice in your head causing fear and doubt. Play confident, and eliminate the ego.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=j25ovMGq9WE" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/j25ovMGq9WE/hqdefault.jpg" alt="">
+            <h3>Why You Need a Hitting Approach Now</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Next time you're in the batter's box, pick one goal you want to accomplish. Commit to that goal every pitch.</p>
+        </article>
+        </div>
+      </section>
+
+      <section id="cat-mindset" data-cat="mindset">
+        <div class="cat-split">
+          <img src="mindset.jpg" alt="Correlle Prime in profile, orange headband, a focused look">
+          <h2>Mindset &amp; Identity</h2>
+        </div>
+        <div class="grid">
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=k8p0G8LYN2U" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/k8p0G8LYN2U/hqdefault.jpg" alt="">
+            <h3>Are You Trading Away What You Stand For?</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Don't trade your personal values for temporary gratification.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=8o77_Mz9cA8" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/8o77_Mz9cA8/hqdefault.jpg" alt="">
+            <h3>How to Listen to Coaches Without Ruining Your Swing</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Listen respectfully to everything your coaches have to say, but filter out what doesn't serve you personally.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=8xv5lBF6DH8" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/8xv5lBF6DH8/hqdefault.jpg" alt="">
+            <h3>How to Stand Your Ground and Still Be Coachable</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Next time a coach tells you something you don't agree with, talk it through with them respectfully.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=EcQDSaoR3aY" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/EcQDSaoR3aY/hqdefault.jpg" alt="">
+            <h3>Why Trying to Be "Coachable" Almost Ruined My Career</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Trust your gut, and the people who have your best interest at heart.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=0cDA6oNPIzw" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/0cDA6oNPIzw/hqdefault.jpg" alt="">
+            <h3>The Day I Stopped Trusting Myself in Pro Baseball | How To Not Fall Into That Trap</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Don't trade your personal values for temporary gratification.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=Mm12EXlf7_c" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/Mm12EXlf7_c/hqdefault.jpg" alt="">
+            <h3>Knowing What You Stand For (Coachability vs. Identity)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Don't trade your personal values for temporary gratification.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=FGoEf0-KkSQ" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/FGoEf0-KkSQ/hqdefault.jpg" alt="">
+            <h3>React vs. Respond: How to Control Your Emotions Under Pressure</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Next time you get triggered by a negative result, take a deep breath before responding.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=WFhaoNA3seU" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/WFhaoNA3seU/hqdefault.jpg" alt="">
+            <h3>Why Your First Reaction is Usually Wrong | Respond vs React</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Your first reaction is usually emotionally driven.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=Hl4sE9nSHMg" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/Hl4sE9nSHMg/hqdefault.jpg" alt="">
+            <h3>I Stopped Letting Baseball Control Me (And I Became a Better Player)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Baseball is a small part of who you are as a person.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=7pOIfVil9YY" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/7pOIfVil9YY/hqdefault.jpg" alt="">
+            <h3>I Was Unexpectedly Released By the Texas Rangers (The Harsh Reality of Pro Baseball)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Next time an uncontrollable event happens to you, process it.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=_Vqjgf7mrnA" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/_Vqjgf7mrnA/hqdefault.jpg" alt="">
+            <h3>The Game Does Not Define You</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Baseball is a small part of who you are as a person.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=AjlmWDdVcrg" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/AjlmWDdVcrg/hqdefault.jpg" alt="">
+            <h3>Stop Getting in Your Own Way (Compete Against the Pitcher, Not Yourself)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Baseball is a small part of who you are as a person.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=Np4o0SU3oJo" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/Np4o0SU3oJo/hqdefault.jpg" alt="">
+            <h3>You Are Not Defined By Your Stats (There Is More Beyond Baseball)</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> You are far more valuable than your stats.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=yyljO20t3rA" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/yyljO20t3rA/hqdefault.jpg" alt="">
+            <h3>You are a Human First, Player Second: How I Rewired My Mindset</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Remember to take care of the human first, because the human shows up to the field.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=vycp1sGHEng" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/vycp1sGHEng/hqdefault.jpg" alt="">
+            <h3>Your Mindset Matters On The Field</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Remember to take care of the human first, because the human shows up to the field.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=yK50-OMxdQI" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/yK50-OMxdQI/hqdefault.jpg" alt="">
+            <h3>Who Are You Without Baseball? Breaking the Athlete Identity Trap</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> You are far more valuable than your stats.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=6WD-5LGf5MM" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/6WD-5LGf5MM/hqdefault.jpg" alt="">
+            <h3>How Baseball Superstitions Destroy Your Mental Game &amp; Performance</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> Try process-oriented thinking over results-based thinking.</p>
+        </article>
+        <article>
+          <a class="card" href="https://www.youtube.com/watch?v=VIyX98PDQS4" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.youtube.com/vi/VIyX98PDQS4/hqdefault.jpg" alt="">
+            <h3>I Got Cut After a 3-Hit Night | How I Rebuilt My Athlete Mindset</h3>
+          </a>
+          <p class="try-this"><strong>Try This:</strong> You are far more valuable than your stats.</p>
+        </article>
+        </div>
+      </section>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="page" id="page-writing">
+      <div class="wrap-in">
+        <div class="page-head">
+          <p class="eyebrow">Writing</p>
+          <h1>The writing.</h1>
+          <p class="lede">A new article every one to two weeks, each one from something I lived through on the field.</p>
+        </div>
+        <figure class="cat-banner writing-banner">
+          <img src="writing.jpg" alt="Correlle Prime from behind, PRIME 11 on his jersey, against night lights">
+        </figure>
+        <div class="article-grid" data-feed="articles">
+        <a class="article-card" href="https://correlleprime.substack.com/p/give-yourself-permission-to-be-inspired" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!OhyP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1bb9963b-b44c-433a-9052-37b02decb0de_2048x1365.jpeg" alt=""><p class="when">Dec 3, 2026</p><h3>Give Yourself Permission to be Inspired</h3><p>How I stopped comparing myself to my teammates and started learning from them</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/the-car-ride-home-from-the-players" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!hPlH!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc7f36fa8-3e85-4381-bf79-08751299c712_2242x2957.jpeg" alt=""><p class="when">Nov 17, 2026</p><h3>The Car Ride Home, From the Players Side</h3><p>What I needed to hear after the game, and what I try to say to my own kids now</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/getting-out-of-a-slump-without-losing" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!-PpZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc0f44ec2-a31e-4951-b5ff-3ef8025b6153_1116x1378.jpeg" alt=""><p class="when">Oct 29, 2026</p><h3>Getting Out of a Slump Without Losing Yourself</h3><p>A slump is something you go through. It isn’t who you are.</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/start-here-person-first-player-second" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!0GA2!,w_800,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F552aab3c-30e1-4ba3-b446-21f904e9322a_1244x1244.jpeg" alt=""><p class="when">Oct 16, 2026</p><h3>Start Here: Person First, Player Second</h3><p>A human who plays baseball, talking to other humans who play</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/watch-the-game" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!xJPB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb6d8d18-2611-4d18-a50d-91d12b45cd46_468x654.jpeg" alt=""><p class="when">Oct 8, 2026</p><h3>Watch the Game</h3><p>The difference between watching the game and just looking at it</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/know-what-you-stand-for" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!GJBf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F213295d9-ad5c-45a0-9780-a9292674942f_768x960.jpeg" alt=""><p class="when">Sep 23, 2026</p><h3>Know What You Stand For</h3><p>2014— 2014 was the best statistical season I ever had as a pro.</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/respond-dont-react" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!C6Ud!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0e519bad-d1b6-42a0-9a80-841f1bc9c977_800x533.jpeg" alt=""><p class="when">Sep 1, 2026</p><h3>Respond, Don’t React</h3><p>One moment doesn’t have to own the next pitch</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/the-prove-it-trap" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!oLwg!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7a4374f8-e0b1-4a07-a525-2018b87db0b2_900x635.jpeg" alt=""><p class="when">Aug 26, 2026</p><h3>The Prove it Trap</h3><p>Shifting from “I have to prove I belong” to “Im here to get better”</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/i-am-not-my-stats" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!Vncl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc66936c3-eb42-4344-9a59-e00419e09856_2048x1365.jpeg" alt=""><p class="when">Aug 19, 2026</p><h3>I Am Not My Stats</h3><p>Developing an identity that goes beyond the stat line</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/timing-in-the-batters-box" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!7qKZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5ef82220-4a3e-44c1-ba50-a02083a0cf75_2048x1478.jpeg" alt=""><p class="when">Aug 11, 2026</p><h3>Timing in the Batter’s Box</h3><p>What does it mean to be on time? How do we get there?</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/why-every-hitter-needs-an-approach" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!RkGE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4373e77d-af37-46dc-8720-c3a379b13fc8_3921x2614.jpeg" alt=""><p class="when">Aug 2, 2026</p><h3>Why Every Hitter Needs an Approach at the Plate</h3><p>What is an approach and why does it matter?</p></a>
+        <a class="article-card" href="https://correlleprime.substack.com/p/welcome-to-primetimes-creations" target="_blank" rel="noopener noreferrer"><img src="https://substackcdn.com/image/fetch/$s_!0GA2!,w_800,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F552aab3c-30e1-4ba3-b446-21f904e9322a_1244x1244.jpeg" alt=""><p class="when">Jul 25, 2026</p><h3>Welcome to PrimeTimes Creations</h3><p>15 Years of Baseball Lessons that go Beyond the Field</p></a>
+        </div>
+        <p class="writing-more"><a class="text-link" href="https://correlleprime.substack.com" target="_blank" rel="noopener noreferrer">Read more on Substack</a></p>
+      </div>
+    </div>
+
+    <div class="page" id="page-about">
+      <div class="wrap-in">
+        <section class="block">
+          <div class="about">
+        <div class="about-media">
+          <img src="about.jpg" alt="Correlle Prime standing in a stone archway, wearing a tan sweater">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About</p>
+          <h2>Drafted in 2012. Still playing.</h2>
+          <p>I was drafted out of Manatee High School in Bradenton, Florida, in the 2012 MLB Draft. I played professional baseball for 12+ years, and I&rsquo;m currently playing Banana Ball for the Indianapolis Clowns. I&rsquo;m also a husband and a father.</p>
+          <p>For the longest time I let my numbers decide who I was as a person, and whenever my numbers took a hit, so did I. Person first, player second means taking care of the human before the player.</p>
+          <p>I coach to help players learn what baseball taught me, a lot sooner than I did.</p>
+          <p>Off the field, you&rsquo;ll find me on the golf course with good company, or at home making memories with my family. I run on good food, coffee, and music of all kinds, and I&rsquo;m always studying how fascinating we are as human beings and how we fit in with the rest of life around us.</p>
+          <div class="facts" aria-label="Quick facts">
+            <span class="fact">Drafted 2012</span>
+            <span class="fact">12+ years pro</span>
+            <span class="fact">Indianapolis Clowns</span>
+          </div>
+          <p style="margin-top:28px"><a class="text-link" href="https://correlleprime.substack.com/p/start-here-person-first-player-second" target="_blank" rel="noopener noreferrer">Read my story on Substack</a></p>
+        </div>
+      </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="page" id="page-work">
+      <div class="wrap-in">
+        <section class="block">
+          <p class="eyebrow">Work with me</p>
+      <h2>One-on-one mentorship.</h2>
+      <div class="work-layout">
+      <div class="work-photo">
+        <img src="work.jpg" alt="Correlle Prime on the field in conversation with a player">
+      </div>
+      <div class="work-main">
+      <div class="work-grid">
+        <div class="who">
+          <p style="color:#D4D4D4">For serious players, and for the parents behind them.</p>
+          <p>If you&rsquo;re serious about this game and about the person you&rsquo;re becoming, or your kid could use somebody in their corner who&rsquo;s been in that box, this is for you.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="n">01</span><span><strong style="color:#F5F5F5">Apply.</strong> Tell me a little about where you&rsquo;re at and what you&rsquo;re looking for.</span></li>
+          <li><span class="n">02</span><span><strong style="color:#F5F5F5">We find the right fit.</strong> I read every application myself, then we hop on a Zoom call, you, me, and your parents if they want in, to see if we&rsquo;re the right fit.</span></li>
+          <li><span class="n">03</span><span><strong style="color:#F5F5F5">We work together.</strong> I&rsquo;m not here to be another coach. I&rsquo;m here to teach you how to teach yourself what you want to feel, think, and do in the box, on the field, and off it, and why you&rsquo;re doing it.</span></li>
+        </ol>
+      </div>
+      <div class="work-cta">
+        <a class="btn btn-lg" href="https://form.typeform.com/to/MR1oA5cy" target="_blank" rel="noopener noreferrer">Apply</a>
+        <span class="note">No pressure. The link&rsquo;s here if it feels right.</span>
+      </div>
+      </div>
+      </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="page-foot">
+    <footer>
+      <p>&copy; 2026 Correlle Prime</p>
+      <a href="https://correlleprime.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var pages = ['home', 'drills', 'writing', 'about', 'work'];
+      var titles = { home: 'First Base Friday Drill Library', drills: 'Drills | First Base Friday', writing: 'Writing | First Base Friday', about: 'About | First Base Friday', work: 'Work with me | First Base Friday' };
+      var legacy = { 'first-base': 'drills/first-base', 'hitting': 'drills/hitting', 'mindset': 'drills/mindset', 'work-with-me': 'work', 'subscribe': 'home', 'featured': 'home' };
+      var cats = ['first-base', 'hitting', 'mindset'];
+      var last = null;
+
+      function parse() {
+        var h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+        if (legacy[h]) h = legacy[h];
+        var parts = h.split('/');
+        var page = pages.indexOf(parts[0]) > -1 ? parts[0] : 'home';
+        var cat = (page === 'drills' && cats.indexOf(parts[1]) > -1) ? parts[1] : 'all';
+        return { page: page, cat: cat };
+      }
+
+      function render() {
+        var s = parse();
+        pages.forEach(function (p) {
+          document.getElementById('page-' + p).classList.toggle('is-active', p === s.page);
+        });
+        document.querySelectorAll('.tab').forEach(function (a) {
+          if (a.dataset.tab === s.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+        var first = true;
+        document.querySelectorAll('.library section[data-cat]').forEach(function (sec) {
+          var show = s.cat === 'all' || sec.dataset.cat === s.cat;
+          sec.hidden = !show;
+          sec.classList.toggle('first-visible', show && first);
+          if (show) first = false;
+        });
+        document.querySelectorAll('.filter').forEach(function (f) {
+          f.setAttribute('aria-pressed', f.dataset.filter === s.cat ? 'true' : 'false');
+        });
+        document.title = titles[s.page];
+        var key = s.page + '/' + s.cat;
+        if (key !== last) { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); last = key; }
+        var active = document.querySelector('.tab[aria-current="page"]');
+        if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+      }
+
+      window.addEventListener('hashchange', render);
+      render();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var FALLBACK = {"articles": [{"title": "Give Yourself Permission to be Inspired", "url": "https://correlleprime.substack.com/p/give-yourself-permission-to-be-inspired", "date": "2026-12-03", "preview": "How I stopped comparing myself to my teammates and started learning from them", "image": "https://substackcdn.com/image/fetch/$s_!OhyP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1bb9963b-b44c-433a-9052-37b02decb0de_2048x1365.jpeg"}, {"title": "The Car Ride Home, From the Players Side", "url": "https://correlleprime.substack.com/p/the-car-ride-home-from-the-players", "date": "2026-11-17", "preview": "What I needed to hear after the game, and what I try to say to my own kids now", "image": "https://substackcdn.com/image/fetch/$s_!hPlH!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc7f36fa8-3e85-4381-bf79-08751299c712_2242x2957.jpeg"}, {"title": "Getting Out of a Slump Without Losing Yourself", "url": "https://correlleprime.substack.com/p/getting-out-of-a-slump-without-losing", "date": "2026-10-29", "preview": "A slump is something you go through. It isn’t who you are.", "image": "https://substackcdn.com/image/fetch/$s_!-PpZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc0f44ec2-a31e-4951-b5ff-3ef8025b6153_1116x1378.jpeg"}, {"title": "Start Here: Person First, Player Second", "url": "https://correlleprime.substack.com/p/start-here-person-first-player-second", "date": "2026-10-16", "preview": "A human who plays baseball, talking to other humans who play", "image": "https://substackcdn.com/image/fetch/$s_!0GA2!,w_800,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F552aab3c-30e1-4ba3-b446-21f904e9322a_1244x1244.jpeg"}, {"title": "Watch the Game", "url": "https://correlleprime.substack.com/p/watch-the-game", "date": "2026-10-08", "preview": "The difference between watching the game and just looking at it", "image": "https://substackcdn.com/image/fetch/$s_!xJPB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb6d8d18-2611-4d18-a50d-91d12b45cd46_468x654.jpeg"}, {"title": "Know What You Stand For", "url": "https://correlleprime.substack.com/p/know-what-you-stand-for", "date": "2026-09-23", "preview": "2014— 2014 was the best statistical season I ever had as a pro.", "image": "https://substackcdn.com/image/fetch/$s_!GJBf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F213295d9-ad5c-45a0-9780-a9292674942f_768x960.jpeg"}, {"title": "Respond, Don’t React", "url": "https://correlleprime.substack.com/p/respond-dont-react", "date": "2026-09-01", "preview": "One moment doesn’t have to own the next pitch", "image": "https://substackcdn.com/image/fetch/$s_!C6Ud!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0e519bad-d1b6-42a0-9a80-841f1bc9c977_800x533.jpeg"}, {"title": "The Prove it Trap", "url": "https://correlleprime.substack.com/p/the-prove-it-trap", "date": "2026-08-26", "preview": "Shifting from “I have to prove I belong” to “Im here to get better”", "image": "https://substackcdn.com/image/fetch/$s_!oLwg!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7a4374f8-e0b1-4a07-a525-2018b87db0b2_900x635.jpeg"}, {"title": "I Am Not My Stats", "url": "https://correlleprime.substack.com/p/i-am-not-my-stats", "date": "2026-08-19", "preview": "Developing an identity that goes beyond the stat line", "image": "https://substackcdn.com/image/fetch/$s_!Vncl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc66936c3-eb42-4344-9a59-e00419e09856_2048x1365.jpeg"}, {"title": "Timing in the Batter’s Box", "url": "https://correlleprime.substack.com/p/timing-in-the-batters-box", "date": "2026-08-11", "preview": "What does it mean to be on time? How do we get there?", "image": "https://substackcdn.com/image/fetch/$s_!7qKZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5ef82220-4a3e-44c1-ba50-a02083a0cf75_2048x1478.jpeg"}, {"title": "Why Every Hitter Needs an Approach at the Plate", "url": "https://correlleprime.substack.com/p/why-every-hitter-needs-an-approach", "date": "2026-08-02", "preview": "What is an approach and why does it matter?", "image": "https://substackcdn.com/image/fetch/$s_!RkGE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4373e77d-af37-46dc-8720-c3a379b13fc8_3921x2614.jpeg"}, {"title": "Welcome to PrimeTimes Creations", "url": "https://correlleprime.substack.com/p/welcome-to-primetimes-creations", "date": "2026-07-25", "preview": "15 Years of Baseball Lessons that go Beyond the Field", "image": "https://substackcdn.com/image/fetch/$s_!0GA2!,w_800,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F552aab3c-30e1-4ba3-b446-21f904e9322a_1244x1244.jpeg"}], "videos": [{"title": "Are You Fielding The Right Way? (Backyard Drills)", "url": "https://www.youtube.com/watch?v=ssUDb4kYxzE", "date": "2026-11-30", "id": "ssUDb4kYxzE", "image": "https://img.youtube.com/vi/ssUDb4kYxzE/hqdefault.jpg", "preview": "Want to become a smoother, more reliable infielder? In this video, my boy Corey and I break down a few simple, high-impact baseball…"}, {"title": "Stop Guessing on Short Hops!", "url": "https://www.youtube.com/shorts/sFMiYhyZM7A", "date": "2026-11-27", "id": "sFMiYhyZM7A", "image": "https://img.youtube.com/vi/sFMiYhyZM7A/hqdefault.jpg", "preview": "Stop waiting back and guessing on short hops at first base! Go out to meet the ball, stay through it, and let the throw's velocity stick it…"}, {"title": "How to Pick Short Hops at First Base (Stop Guessing!) | First Base Friday", "url": "https://www.youtube.com/watch?v=nEuCW8S2zF4", "date": "2026-11-27", "id": "nEuCW8S2zF4", "image": "https://img.youtube.com/vi/nEuCW8S2zF4/hqdefault.jpg", "preview": "Welcome back to First Base Friday! Today I’m breaking down one of my favorite first-base throws to field...the short hop. And I'll show you…"}, {"title": "3 Steps to Better First Base Footwork | First Base Friday", "url": "https://www.youtube.com/shorts/LnQcFiIaMvE", "date": "2026-11-20", "id": "LnQcFiIaMvE", "image": "https://img.youtube.com/vi/LnQcFiIaMvE/hqdefault.jpg", "preview": "3 steps to better first base footwork! I'm Correlle Prime, a former pro, and this First Base Friday tip will help you get to the bag and…"}, {"title": "First Base Friday: 3 Steps to Better First Base Footwork ⚾ (Pro Baseball Tips)", "url": "https://www.youtube.com/watch?v=96oVDm_IWF4", "date": "2026-11-20", "id": "96oVDm_IWF4", "image": "https://img.youtube.com/vi/96oVDm_IWF4/hqdefault.jpg", "preview": "Learn first base footwork in 3 simple steps! As a former pro I've learned so many tips and tricks over my career. Today, I show first…"}, {"title": "WHAT HAPPENED at This Soccer Game | My Sons Are GOATED ⚽", "url": "https://www.youtube.com/watch?v=PfjqF0utwes", "date": "2026-11-11", "id": "PfjqF0utwes", "image": "https://img.youtube.com/vi/PfjqF0utwes/hqdefault.jpg", "preview": "Game day with the Prime family! Watch Corey and Crew DOMINATE the soccer field, scoring multiple goals while the whole family cheers them…"}, {"title": "From Banana Ball to Dad Life | What My Off-Season REALLY Looks Like", "url": "https://www.youtube.com/watch?v=dee6uJSTS8g", "date": "2026-10-27", "id": "dee6uJSTS8g", "image": "https://img.youtube.com/vi/dee6uJSTS8g/hqdefault.jpg", "preview": "Playing Banana Ball on the road with the Indianapolis Clowns is an incredible blessing, but nothing beats walking through the front door…"}, {"title": "Treat your GLOVE like it's your BAT?!?! | Infield Baseball Hack", "url": "https://www.youtube.com/shorts/vz3kGP8KK3k", "date": "2026-10-23", "id": "vz3kGP8KK3k", "image": "https://img.youtube.com/vi/vz3kGP8KK3k/hqdefault.jpg", "preview": "Want to become a lockdown infielder and secure every tough throw across the diamond? In this video, we break down why you need to treat the…"}]};
+      var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+      function fmtDate(iso) {
+        if (!iso) return '';
+        var p = String(iso).split('-');
+        if (p.length < 3) return iso;
+        var m = MONTHS[parseInt(p[1], 10) - 1];
+        return m ? m + ' ' + parseInt(p[2], 10) + ', ' + p[0] : iso;
+      }
+      function safeUrl(u, hosts) {
+        try {
+          var x = new URL(u);
+          if (x.protocol !== 'https:') return '';
+          for (var i = 0; i < hosts.length; i++) {
+            if (x.hostname === hosts[i] || x.hostname.endsWith('.' + hosts[i])) return x.href;
+          }
+        } catch (e) {}
+        return '';
+      }
+      var ARTICLE_HOSTS = ['correlleprime.substack.com', 'substack.com'];
+      var ARTICLE_IMG = ['substackcdn.com', 'substack.com'];
+      var VIDEO_HOSTS = ['www.youtube.com', 'youtube.com', 'youtu.be', 'www.youtube-nocookie.com'];
+      var VIDEO_IMG = ['img.youtube.com', 'i.ytimg.com', 'i1.ytimg.com', 'i2.ytimg.com', 'i3.ytimg.com', 'i4.ytimg.com'];
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+
+      function renderVideos(items) {
+        var root = document.querySelector('[data-feed="videos"]');
+        if (!root) return;
+        var list = (items || []).slice(0, 4);
+        if (!list.length) return;
+        root.textContent = '';
+        list.forEach(function (v) {
+          var href = safeUrl(v.url, VIDEO_HOSTS);
+          if (!href) return;
+          var a = el('a', 'video-card');
+          a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          var img = el('img');
+          img.alt = '';
+          var src = safeUrl(v.image, VIDEO_IMG);
+          if (src) img.src = src;
+          a.appendChild(img);
+          a.appendChild(el('h3', '', v.title || ''));
+          a.appendChild(el('p', 'when', fmtDate(v.date)));
+          root.appendChild(a);
+        });
+      }
+
+      function renderArticles(items) {
+        var root = document.querySelector('[data-feed="articles"]');
+        if (!root) return;
+        var list = items || [];
+        if (!list.length) return;
+        root.textContent = '';
+        list.forEach(function (item) {
+          var href = safeUrl(item.url, ARTICLE_HOSTS);
+          if (!href) return;
+          var a = el('a', 'article-card');
+          a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          var src = safeUrl(item.image, ARTICLE_IMG);
+          if (src) {
+            var img = el('img'); img.alt = ''; img.src = src;
+            a.appendChild(img);
+          }
+          a.appendChild(el('p', 'when', fmtDate(item.date)));
+          a.appendChild(el('h3', '', item.title || ''));
+          if (item.preview) a.appendChild(el('p', '', item.preview));
+          root.appendChild(a);
+        });
+      }
+
+      function apply(data) {
+        if (data && data.videos) renderVideos(data.videos);
+        if (data && data.articles) renderArticles(data.articles);
+      }
+
+      apply(FALLBACK);
+      fetch('/api/feed', { headers: { 'Accept': 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); })
+        .then(function (data) {
+          if (data && ((data.articles && data.articles.length) || (data.videos && data.videos.length))) apply(data);
+        })
+        .catch(function () { /* file:// preview and offline: keep baked-in fallback */ });
+    })();
+  </script>
+</body>
+</html>
