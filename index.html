@@ -539,6 +539,42 @@
       .writing-banner { margin-top: 24px; }
     }
 
+
+    /* ---------- v11: Camps interest page ---------- */
+    .camps .who p {
+      margin-top: 0;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #A3A3A3;
+      max-width: 36em;
+    }
+    .camps .who p + p { margin-top: 16px; }
+    .camps .who p:first-of-type { color: #D4D4D4; }
+    .camps .work-cta { margin-top: 32px; }
+    .camps .work-photo img {
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .btn[aria-disabled="true"] {
+      pointer-events: none;
+      cursor: default;
+      opacity: 0.55;
+      filter: none;
+    }
+    @media (max-width: 640px) {
+      .camps .who p { font-size: 16px; }
+      .camps .work-photo img {
+        max-height: none;
+        aspect-ratio: 1 / 1;
+        object-position: center center;
+      }
+      /* Wordmark already goes home, so drop the Home tab and keep Work visible. */
+      .tab[data-tab="home"] { display: none; }
+      .tab { padding: 0 8px; letter-spacing: 0.06em; }
+      .tab[aria-current="page"]::after { left: 8px; right: 8px; }
+    }
+
   </style>
   <script>document.documentElement.className += " js";</script>
 </head>
@@ -551,6 +587,7 @@
         <a class="tab" href="#drills" data-tab="drills">Drills</a>
         <a class="tab" href="#writing" data-tab="writing">Writing</a>
         <a class="tab" href="#about" data-tab="about">About</a>
+        <a class="tab" href="#camps" data-tab="camps">Camps</a>
         <a class="tab tab-cta" href="#work" data-tab="work">Work<span class="hide-sm">&nbsp;with me</span></a>
       </nav>
     </div>
@@ -1047,6 +1084,30 @@
         </section>
       </div>
     </div>
+
+    <div class="page" id="page-camps">
+      <div class="wrap-in">
+        <section class="block camps">
+          <p class="eyebrow">Camps</p>
+          <h2>First-base camps are coming.</h2>
+          <div class="work-layout">
+            <div class="work-photo">
+              <img src="camps.jpg" alt="Correlle Prime showing a young player how to work a glove on the field">
+            </div>
+            <div class="work-main">
+              <div class="who">
+                <p>I&rsquo;ve spent 12+ seasons in pro baseball, and I currently play Banana Ball for the Indianapolis Clowns. I&rsquo;m putting together first-base camps, built on the same approach I bring to the rest of this work: person first, player second.</p>
+                <p>Dates and location aren&rsquo;t set yet. When they are, I want the people who asked to hear first.</p>
+                <p>If you want to be on that list, leave your name. No commitment.</p>
+              </div>
+              <div class="work-cta">
+                <a class="btn btn-lg" href="https://form.typeform.com/to/yUoXHI32#source=website" target="_blank" rel="noopener noreferrer">Get on the list</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <div class="page-foot">
@@ -1058,8 +1119,8 @@
 
   <script>
     (function () {
-      var pages = ['home', 'drills', 'writing', 'about', 'work'];
-      var titles = { home: 'First Base Friday Drill Library', drills: 'Drills | First Base Friday', writing: 'Writing | First Base Friday', about: 'About | First Base Friday', work: 'Work with me | First Base Friday' };
+      var pages = ['home', 'drills', 'writing', 'about', 'camps', 'work'];
+      var titles = { home: 'First Base Friday Drill Library', drills: 'Drills | First Base Friday', writing: 'Writing | First Base Friday', about: 'About | First Base Friday', camps: 'Camps | First Base Friday', work: 'Work with me | First Base Friday' };
       var legacy = { 'first-base': 'drills/first-base', 'hitting': 'drills/hitting', 'mindset': 'drills/mindset', 'work-with-me': 'work', 'subscribe': 'home', 'featured': 'home' };
       var cats = ['first-base', 'hitting', 'mindset'];
       var last = null;
